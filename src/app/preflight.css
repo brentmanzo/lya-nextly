@@ -1,0 +1,2 @@
+/* Tailwind reset, kept in its own file so it can sit in the base layer under base.css. */
+@tailwind base;
