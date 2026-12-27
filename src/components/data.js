@@ -1,70 +1,52 @@
-import {
-  UserGroupIcon,
-  DevicePhoneMobileIcon,
-  AdjustmentsHorizontalIcon,
-  SunIcon,
-  WrenchScrewdriverIcon,
-  HandThumbUpIcon,
-} from "@heroicons/react/24/solid";
+const airFilters = [
+  "HVAC air filters",
+  "Panel filters",
+  "Pleated filters",
+  "Bag filters",
+  "HEPA filters",
+  "Dust collector filters",
+  "Paintbooth filters",
+  "Custom filter requirements",
+];
 
-import benefitOneImg from "../../public/img/benefit-1.jpg";
-import benefitTwoImg from "../../public/img/benefit-2.jpg";
+const hvacServices = [
+  {
+    title: "Air conditioning",
+    items: [
+      "AC preventive maintenance",
+      "AC cleaning and servicing",
+      "HVAC system support",
+    ],
+  },
+  {
+    title: "Filters and paint booths",
+    items: ["Filter replacement", "Paintbooth preventive maintenance"],
+  },
+  {
+    title: "Installation and assessment",
+    items: ["Installation services", "Filtration system assessment"],
+  },
+];
 
-const benefitOne = {
-  title: "Our approach is simple",
-  desc: "Understand the client's requirements, recommend practical solutions, and provide reliable service that supports the long-term performance of their facilities.",
-  image: benefitOneImg,
-  bullets: [
-    {
-      title: "Understand customers",
-      desc: "Tailor practical HVAC and air filtration solutions",
-      icon: <UserGroupIcon />,
-    },
-    {
-      title: "Maintenance and service",
-      desc: "Maintain clean, comfortable, safe, and  productive environments",
-      icon: <WrenchScrewdriverIcon />,
-    },
-    {
-      title: "Commitment and quality",
-      desc: "Deliver quality products and long-term value to every client",
-      icon: <HandThumbUpIcon />,
-    },
-  ],
+const approach = [
+  {
+    title: "Understand your requirements",
+    desc: "We start with your HVAC system, application and operating environment.",
+  },
+  {
+    title: "Recommend practical solutions",
+    desc: "You get HVAC and air filtration options suited to your facility.",
+  },
+  {
+    title: "Provide reliable service",
+    desc: "Maintenance supports the long-term performance of your facility.",
+  },
+];
+
+const contact = {
+  address: "6412 Ivory, Taguig City",
+  phone: "+63 962 4525 974",
+  email: "lya-dynam1cs@outlook.com",
 };
 
-const benefitTwo = {
-  title:
-    "From air filters and dust collector filters, to paintbooth maintenance and AC preventive maintenance",
-  desc: "LYA Dynamics aims to be a dependable partner for businesses that value air quality, equipment performance, and operational reliability.",
-  image: benefitTwoImg,
-};
-
-const airFilterServices = {
-  title: "Air Filtration",
-  items: [
-    "HVAC Air Filters",
-    "Panel Filters",
-    "Pleated Filters",
-    "Bag Filters",
-    "HEPA Filters",
-    "Dust Collector Filters",
-    "Paintbooth Filters",
-    "Custom Filter Requirements",
-  ],
-};
-
-const hvacServices = {
-  title: "HVAC Services",
-  items: [
-    "AC Preventive Maintenance",
-    "AC Cleaning & Servicing",
-    "Filter Replacement",
-    "HVAC System Support",
-    "Installation Services",
-    "Paintbooth Preventive Maintenance",
-    "Filtration System Assessment",
-  ],
-};
-
-export { benefitOne, benefitTwo, airFilterServices, hvacServices };
+export { airFilters, hvacServices, approach, contact };

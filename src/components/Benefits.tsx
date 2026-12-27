@@ -1,84 +1,26 @@
-import Image from "next/image";
-import React from "react";
-import { Container } from "@/components/Container";
+import { approach } from "@/components/data";
 
-interface BenefitsProps {
-  imgPos?: "left" | "right";
-  data: {
-    imgPos?: "left" | "right";
-    title: string;
-    desc: string;
-    image: any;
-    bullets?: {
-      title: string;
-      desc: string;
-      icon: React.ReactNode;
-    }[];
-  };
-}
-export const Benefits = (props: Readonly<BenefitsProps>) => {
-  const { data } = props;
+export const Benefits = () => {
   return (
-    <Container className="flex flex-wrap mb-20 lg:gap-10 lg:flex-nowrap ">
-      <div
-        className={`flex items-center justify-center w-full lg:w-1/2 ${
-          props.imgPos === "right" ? "lg:order-1" : ""
-        }`}
-      >
-        <div>
-          <Image
-            src={data.image}
-            width={521}
-            height={521}
-            alt="Benefits"
-            className="object-cover h-auto"
-            placeholder="blur"
-            blurDataURL={data.image.src}
-          />
+    <section id="company" className="company">
+      <div className="container">
+        <div className="split-head">
+          <h2>Our approach is simple</h2>
+          <p className="lead">
+            LYA Dynamics aims to be a dependable partner for businesses that
+            value air quality, equipment performance and operational
+            reliability.
+          </p>
         </div>
+        <ol className="company__steps">
+          {approach.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-
-      <div
-        className={`flex flex-wrap items-center w-full lg:w-1/2 ${
-          data.imgPos === "right" ? "lg:justify-end" : ""
-        }`}
-      >
-        <div>
-          <div className="flex flex-col w-full mt-4">
-            <h3 className="section-heading">{data.title}</h3>
-
-            <p className="section-description">{data.desc}</p>
-          </div>
-
-          <div className="w-full mt-5">
-            {data.bullets?.map((item, index) => (
-              <Benefit key={index} title={item.title} icon={item.icon}>
-                {item.desc}
-              </Benefit>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Container>
+    </section>
   );
 };
-
-function Benefit(props: any) {
-  return (
-    <div className="flex items-start mt-8 space-x-3">
-      <div className="flex items-center justify-center flex-shrink-0 mt-1 bg-brand-primary rounded-md w-11 h-11 ">
-        {React.cloneElement(props.icon, {
-          className: "w-7 h-7 text-white",
-        })}
-      </div>
-      <div>
-        <h4 className="text-xl font-medium text-gray-800 dark:text-gray-200">
-          {props.title}
-        </h4>
-        <p className="mt-1 text-gray-500 dark:text-gray-400">
-          {props.children}
-        </p>
-      </div>
-    </div>
-  );
-}
