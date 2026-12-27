@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { PauseIcon, PlayIcon } from "@heroicons/react/24/outline";
 
 const LINE_GAP = 17;
 
@@ -106,8 +107,17 @@ export function Airflow() {
   return (
     <>
       <canvas ref={canvasRef} className="airflow" aria-hidden="true" />
-      <button type="button" className="airflow-toggle" onClick={toggle}>
-        {paused ? "Play airflow" : "Pause airflow"}
+      <button
+        type="button"
+        className="airflow-toggle"
+        aria-label={paused ? "Play airflow" : "Pause airflow"}
+        onClick={toggle}
+      >
+        {paused ? (
+          <PlayIcon width={20} height={20} aria-hidden="true" />
+        ) : (
+          <PauseIcon width={20} height={20} aria-hidden="true" />
+        )}
       </button>
     </>
   );

@@ -167,14 +167,14 @@ svg[data-slot] {
   left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
   bottom: var(--space-lg);
   z-index: var(--z-raised);
-  min-height: 44px;
-  padding: 0 var(--space-md);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-pill);
   background: color-mix(in oklab, var(--color-light) 86%, transparent);
   box-shadow: var(--edge-light);
   color: var(--color-ink);
-  font-size: var(--text-sm);
-  font-weight: 500;
 }
 .airflow-toggle:hover {
   background: var(--color-light);
