@@ -1,21 +1,40 @@
-import React from "react";
-import { Container } from "@/components/Container";
 import { ContactForm } from "@/components/ContactForm";
+import { contact } from "@/components/data";
 
 export const Cta = () => {
   return (
-    <div className="flex flex-wrap items-center justify-between w-full max-w-4xl gap-5 mx-auto text-white bg-brand-primary px-7 py-7 lg:px-12 lg:py-12 lg:flex-nowrap rounded-xl">
-      <div className="flex-grow text-center lg:text-left">
-        <h2 className="text-2xl font-medium lg:text-3xl">
-          Better air starts with the right solution
-        </h2>
-        <p className="mt-2 font-light text-white lg:text-xl">
-          Connect with us today
-        </p>
+    <section id="contact" className="contact">
+      <div className="container contact__grid">
+        <div className="contact__text">
+          <h2>Better air starts with the right solution</h2>
+          <p className="lead">
+            Send us your requirements and we will assist with a quotation.
+          </p>
+          <dl className="contact__facts">
+            <div>
+              <dt>Phone</dt>
+              <dd>
+                <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>
+                  {contact.phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{contact.address}</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="contact__field">
+          <ContactForm className="contact__panel" />
+        </div>
       </div>
-      <div className="w-full rounded-md bg-white p-6 text-brand-dark lg:max-w-md">
-        <ContactForm />
-      </div>
-    </div>
+    </section>
   );
 };

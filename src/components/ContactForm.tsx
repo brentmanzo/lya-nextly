@@ -26,7 +26,6 @@ export function ContactForm({ className = "" }: Readonly<ContactFormProps>) {
     formState: { errors, isSubmitSuccessful, isSubmitting },
   } = useForm<ContactFormData>({ mode: "onTouched" });
   const [isSuccess, setIsSuccess] = useState(false);
-  const [message, setMessage] = useState("");
   const userName = useWatch({ control, name: "name", defaultValue: "Someone" });
 
   const { submit: onSubmit } = useWeb3Forms<ContactFormData>({
@@ -35,107 +34,108 @@ export function ContactForm({ className = "" }: Readonly<ContactFormProps>) {
       from_name: "Lya Dynamics Contact Form",
       subject: `${userName} sent a message from Lya Dynamics Contact Form`,
     },
-    onSuccess: (successMessage) => {
+    onSuccess: () => {
       setIsSuccess(true);
-      setMessage(successMessage);
       reset();
     },
-    onError: (errorMessage) => {
+    onError: () => {
       setIsSuccess(false);
-      setMessage(errorMessage);
     },
   });
 
   return (
     <div className={className}>
       {!isSubmitSuccessful && (
-        <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <input type="checkbox" className="hidden" {...register("botcheck")} />
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          aria-busy={isSubmitting}
+          className="form"
+          noValidate
+        >
+          <input
+            type="checkbox"
+            hidden
+            tabIndex={-1}
+            aria-hidden="true"
+            {...register("botcheck")}
+          />
 
-          <div className="mb-4">
-            <label htmlFor="full_name" className="form-label">
-              Full Name
-            </label>
+          <div className="form__row">
+            <label htmlFor="full_name">Full name</label>
             <input
               type="text"
               id="full_name"
-              placeholder="Juan Dela Cruz"
+              autoComplete="name"
+              aria-invalid={errors.name ? true : undefined}
+              aria-describedby="full_name_error"
               {...register("name", {
-                required: "Full name is required",
-                maxLength: 80,
+                required: "Enter your full name",
+                maxLength: {
+                  value: 80,
+                  message: "Use 80 characters or fewer",
+                },
               })}
-              className={`form-input ${errors.name ? "form-input-error" : ""}`}
             />
-            {errors.name && (
-              <div className="form-error">{errors.name.message as string}</div>
-            )}
+            <p className="form__error" id="full_name_error" aria-live="polite">
+              {errors.name?.message}
+            </p>
           </div>
 
-          <div className="mb-4">
-            <label htmlFor="email" className="form-label">
-              Email Address
-            </label>
+          <div className="form__row">
+            <label htmlFor="email">Email address</label>
             <input
               type="email"
               id="email"
-              placeholder="you@company.com"
+              autoComplete="email"
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby="email_error"
               {...register("email", {
-                required: "Enter your email",
+                required: "Enter your email address",
                 pattern: {
                   value: /^\S+@\S+$/i,
-                  message: "Please enter a valid email",
+                  message: "Write the address as name@example.com",
                 },
               })}
-              className={`form-input ${errors.email ? "form-input-error" : ""}`}
             />
-            {errors.email && (
-              <div className="form-error">{errors.email.message as string}</div>
-            )}
+            <p className="form__error" id="email_error" aria-live="polite">
+              {errors.email?.message}
+            </p>
           </div>
 
-          <div className="mb-4">
-            <label htmlFor="message" className="form-label">
-              Your Message
-            </label>
+          <div className="form__row">
+            <label htmlFor="message">Your message</label>
             <textarea
               rows={4}
               id="message"
-              placeholder="Your Message"
-              {...register("message", { required: "Enter your Message" })}
-              className={`form-input h-28 ${errors.message ? "form-input-error" : ""}`}
+              aria-invalid={errors.message ? true : undefined}
+              aria-describedby="message_error"
+              {...register("message", { required: "Enter your message" })}
               required
             />
-            {errors.message && (
-              <div className="form-error">
-                {errors.message.message as string}
-              </div>
-            )}
+            <p className="form__error" id="message_error" aria-live="polite">
+              {errors.message?.message}
+            </p>
           </div>
 
-          <div className="mb-3">
-            <button type="submit" className="btn-submit">
-              {isSubmitting ? "Sending..." : "Send Message"}
-            </button>
-          </div>
+          <button type="submit" className="btn" disabled={isSubmitting}>
+            {isSubmitting ? "Sending…" : "Send message"}
+          </button>
         </form>
       )}
 
       {isSubmitSuccessful && (
-        <div className="py-8 text-center">
-          <h3
-            className={`text-xl ${isSuccess ? "text-brand-primary" : "text-red-400"}`}
-          >
+        <div className="form__result" role="status">
+          <h3>
             {isSuccess
-              ? "Thanks for contacting us! We'll get back to you soon."
-              : "Oops, Something went wrong!"}
+              ? "Thanks for contacting us. We will get back to you soon."
+              : "Your message did not go through. Try again, or call or email us."}
           </h3>
-          {/* FOR DEBUGGING */}
-          {/* <p className="mt-4 text-gray-700">{message}</p> */}
           <button
-            className="mt-6 text-brand-primary focus:outline-none"
-            onClick={() => reset()}
+            type="button"
+            className="btn btn--clear"
+            onClick={() => reset(undefined, { keepValues: !isSuccess })}
           >
-            Go back
+            Back to the form
           </button>
         </div>
       )}
