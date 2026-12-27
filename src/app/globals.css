@@ -188,6 +188,49 @@ svg[data-slot] {
   }
 }
 
+/* Opening screen */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  display: grid;
+  place-items: center;
+  padding-inline: var(--gutter);
+  /* Clears itself if the script never arrives; Intro.tsx takes over with data-live. */
+  animation: intro-clear var(--dur-long) var(--ease-in-out) 7s forwards;
+}
+.intro[data-live] {
+  animation: none;
+}
+.intro__sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--color-light);
+}
+/* Must match the h1 so the words land exactly on the heading. */
+.intro__tagline {
+  position: relative;
+  color: var(--color-ink);
+  font: var(--display-weight) var(--text-display)/1.05 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.hero__tagline {
+  display: block;
+  width: fit-content;
+}
+@keyframes intro-clear {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
 /* Hero */
 .hero {
   --field: clamp(280px, calc(100svh - 372px), 700px);

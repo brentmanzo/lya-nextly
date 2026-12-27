@@ -35,6 +35,8 @@ Next.js App Router with a single static route. `src/app/layout.tsx` supplies fon
 - the section components: headings and intro lines
 - `public/company-profile.pdf`: target of the hero's "Company profile" button
 
+`Intro.tsx` is the opening screen: the hero tagline alone on white until the hero photo and fonts are ready, then it travels onto the matching words in the `h1`. `.intro__tagline` must keep the same type styles as the `h1`, or the landing will jump.
+
 `Airflow.tsx` draws the hero's animated air lines on a 2D canvas from the colour tokens: white lines over the hero photograph, tangled on the left and even on the right. It pauses off screen and under reduced motion. Water imagery was removed on purpose (wrong industry).
 
 **Unused template components**: `Container`, `SectionTitle`, `Testimonials`, `Video`, `PopupWidget`, `DarkSwitch`, `DisclosureClient` and `src/types.ts` are not imported anywhere.
